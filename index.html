@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic Page Metadata for Proper Rendering & Mobile Responsiveness -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evergreen World | Building a Sustainable & Harmonious Society</title>
+
+    <!-- Google Fonts: 'Inter' for crisp readability and 'Merriweather' for warm, inspiring headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+
+    <!-- =========================================================================
+         CLEAN EMBEDDED CSS (Organized with CSS Variables for Easy Learning)
+         ========================================================================= -->
+    <style>
+        /* 1. Color Palette & Design Tokens */
+        :root {
+            --forest-dark: #1b4332;      /* Deep Evergreen for headings & primary accents */
+            --forest-mid: #2d6a4f;       /* Leaf Green for buttons & active states */
+            --forest-light: #40916c;     /* Fresh Sage for hover & highlights */
+            --mint-soft: #d8f3dc;        /* Soft Mint for subtle badges & backgrounds */
+            --cream-bg: #faf9f6;         /* Warm Earth-Tone Off-White page background */
+            --sand-accent: #f3efe6;      /* Warm Sand for alternating sections */
+            --earth-brown: #6c584c;      /* Grounded Earth Brown for secondary details */
+            --white: #ffffff;            /* Pure White for crisp cards */
+            --text-main: #1f2933;        /* Dark Slate for effortless reading */
+            --text-muted: #52606d;       /* Muted Slate for supporting descriptions */
+            --border-light: #e2e8e4;     /* Gentle border color */
+            --radius-lg: 16px;           /* Friendly rounded corners */
+            --radius-md: 10px;
+            --shadow-soft: 0 10px 25px rgba(27, 67, 50, 0.08);
+            --transition: all 0.25s ease;
+        }
+
+        /* 2. Global Reset & Smooth Scrolling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Merriweather', serif;
+            color: var(--forest-dark);
+            line-height: 1.25;
+        }
+
+        /* Reusable Centered Container */
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        /* 3. Navigation Bar */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: 'Merriweather', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--forest-dark);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.6rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            background-color: var(--mint-soft);
+            color: var(--forest-dark);
+        }
+
+        /* 4. Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 60%, #40916c 100%);
+            color: var(--white);
+            padding: 5.5rem 0 4.5rem;
+            text-align: center;
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.16);
+            color: #d8f3dc;
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h1 {
+            color: var(--white);
+            font-size: clamp(2rem, 4.5vw, 3.3rem);
+            max-width: 820px;
+            margin: 0 auto 1.25rem;
+        }
+
+        .hero p {
+            font-size: clamp(1.05rem, 2vw, 1.22rem);
+            color: #e9f5ee;
+            max-width: 680px;
+            margin: 0 auto 2.25rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 1.75rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--mint-soft);
+            color: var(--forest-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.65);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: var(--white);
+        }
+
+        /* 5. Section Common Styling */
+        section {
+            padding: 4.5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-tag {
+            color: var(--forest-mid);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 1.2px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* 6. Key Pillars / Action Areas Grid */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .pillar-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--forest-light);
+        }
+
+        .pillar-icon {
+            width: 54px;
+            height: 54px;
+            background-color: var(--mint-soft);
+            color: var(--forest-dark);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.65rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pillar-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .action-steps {
+            list-style: none;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--border-light);
+        }
+
+        .action-steps li {
+            font-size: 0.9rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            padding-left: 1.35rem;
+            position: relative;
+        }
+
+        .action-steps li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--forest-mid);
+            font-weight: 700;
+        }
+
+        /* 7. Interactive Daily Evergreen Pledge & Action Tracker */
+        .tracker-section {
+            background-color: var(--sand-accent);
+            border-radius: 32px;
+            padding: 4rem 1.5rem;
+        }
+
+        .tracker-layout {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .pledge-list {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .pledge-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1rem 1.15rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            margin-bottom: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            user-select: none;
+        }
+
+        .pledge-item:hover {
+            border-color: var(--forest-light);
+            background-color: #f6fbf8;
+        }
+
+        .pledge-item.completed {
+            background-color: #ebf8f0;
+            border-color: var(--forest-mid);
+        }
+
+        .pledge-left {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .pledge-checkbox {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--forest-mid);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .pledge-text strong {
+            display: block;
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        .pledge-text span {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .points-pill {
+            background-color: var(--mint-soft);
+            color: var(--forest-dark);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        /* Live Impact Dashboard Card */
+        .impact-card {
+            background: linear-gradient(160deg, var(--forest-dark), var(--forest-mid));
+            color: var(--white);
+            padding: 2.25rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            position: sticky;
+            top: 90px;
+        }
+
+        .badge-display {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .badge-title {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.18);
+            color: #d8f3dc;
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .score-number {
+            font-size: 3.25rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 0.25rem;
+        }
+
+        .score-label {
+            color: #cbe8d6;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Progress Bar */
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 0.75rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #95d5b2;
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        .progress-caption {
+            font-size: 0.88rem;
+            color: #e9f5ee;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-reset {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-reset:hover {
+            background-color: rgba(255, 255, 255, 0.28);
+        }
+
+        /* 8. Interactive Idea & Solution Wall */
+        .wall-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .idea-form-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .idea-form-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .idea-form-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+            color: var(--forest-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 0.95rem;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.95rem;
+            background-color: var(--cream-bg);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--forest-mid);
+            background-color: var(--white);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--forest-mid);
+            color: var(--white);
+            padding: 0.9rem;
+            font-size: 1rem;
+            border-radius: var(--radius-md);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--forest-dark);
+        }
+
+        /* Inline Feedback Message (Replaces alert) */
+        .feedback-banner {
+            display: none;
+            margin-top: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background-color: var(--mint-soft);
+            color: var(--forest-dark);
+        }
+
+        /* Community Board Cards */
+        .ideas-board {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .idea-note {
+            background-color: var(--white);
+            border: 1px solid var(--border-light);
+            border-top: 4px solid var(--forest-light);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-soft);
+            animation: fadeSlideIn 0.35s ease;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .idea-category-tag {
+            display: inline-block;
+            background-color: var(--mint-soft);
+            color: var(--forest-dark);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+        }
+
+        .idea-note h4 {
+            font-size: 1.08rem;
+            color: var(--forest-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .idea-note p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .idea-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.82rem;
+            color: var(--earth-brown);
+            border-top: 1px solid var(--border-light);
+            padding-top: 0.75rem;
+        }
+
+        .support-btn {
+            background: none;
+            border: 1px solid var(--border-light);
+            padding: 0.3rem 0.65rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            color: var(--forest-dark);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .support-btn:hover {
+            background-color: var(--mint-soft);
+            border-color: var(--forest-mid);
+        }
+
+        /* 9. Footer */
+        footer {
+            background-color: var(--forest-dark);
+            color: #d8f3dc;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            max-width: 600px;
+            margin: 0.5rem auto;
+            font-size: 0.95rem;
+        }
+
+        /* 10. Responsive Breakpoints for Tablets & Mobile Devices */
+        @media (max-width: 860px) {
+            .tracker-layout,
+            .wall-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .impact-card {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================================
+         HEADER & NAVIGATION BAR
+         ========================================================================= -->
+    <header>
+        <div class="container nav-bar">
+            <a href="#top" class="logo">
+                <span>🌿</span>
+                <span>Evergreen World</span>
+            </a>
+            <nav aria-label="Main Navigation">
+                <ul class="nav-links">
+                    <li><a href="#pillars">Action Pillars</a></li>
+                    <li><a href="#tracker">Daily Pledge</a></li>
+                    <li><a href="#solution-wall">Solution Wall</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         HERO SECTION: UPLIFTING MISSION STATEMENT
+         ========================================================================= -->
+    <main id="top">
+        <section class="hero">
+            <div class="container">
+                <span class="hero-badge">🌍 One Planet • One Shared Future</span>
+                <h1>Nurturing a Thriving, Harmonious, Evergreen Society</h1>
+                <p>
+                    Every global transformation begins with conscious local action. Join thousands of everyday changemakers regenerating our ecosystems, lifting up communities, and building a sustainable world that flourishes for generations to come.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#tracker" class="btn btn-primary">Take Today's Evergreen Pledge</a>
+                    <a href="#solution-wall" class="btn btn-outline">Share a Community Solution</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             KEY PILLARS / ACTION AREAS GRID
+             ========================================================================= -->
+        <section id="pillars">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Core Foundations</span>
+                    <h2>Four Pillars of an Evergreen World</h2>
+                    <p>
+                        True sustainability balances environmental restoration with human dignity, education, and mutual kindness. Explore practical steps you can take right now.
+                    </p>
+                </div>
+
+                <div class="pillars-grid">
+                    <!-- Pillar 1 -->
+                    <article class="pillar-card">
+                        <div class="pillar-icon" aria-hidden="true">☀️</div>
+                        <h3>Clean Energy &amp; Nature</h3>
+                        <p>
+                            Protecting biodiversity, restoring native forests, and transitioning to clean, renewable power to cool our shared home.
+                        </p>
+                        <ul class="action-steps">
+                            <li>Plant native trees or pollinator-friendly herbs</li>
+                            <li>Unplug idle electronics &amp; switch to LED bulbs</li>
+                            <li>Walk, cycle, or carpool for short neighborhood trips</li>
+                        </ul>
+                    </article>
+
+                    <!-- Pillar 2 -->
+                    <article class="pillar-card">
+                        <div class="pillar-icon" aria-hidden="true">📚</div>
+                        <h3>Quality Education &amp; Equality</h3>
+                        <p>
+                            Empowering every child and adult with equal access to knowledge, digital literacy, and fair opportunities regardless of background.
+                        </p>
+                        <ul class="action-steps">
+                            <li>Mentor a student or share free learning resources</li>
+                            <li>Donate gently used books to local community libraries</li>
+                            <li>Champion inclusive voices in your school or workplace</li>
+                        </ul>
+                    </article>
+
+                    <!-- Pillar 3 -->
+                    <article class="pillar-card">
+                        <div class="pillar-icon" aria-hidden="true">♻️</div>
+                        <h3>Zero Waste &amp; Circular Living</h3>
+                        <p>
+                            Rethinking consumption by repairing, composting, and reusing materials so nothing valuable ends up polluting land or oceans.
+                        </p>
+                        <ul class="action-steps">
+                            <li>Carry a reusable water bottle and cloth shopping bag</li>
+                            <li>Compost kitchen scraps to enrich local soil</li>
+                            <li>Repair or upcycle items before buying new</li>
+                        </ul>
+                    </article>
+
+                    <!-- Pillar 4 -->
+                    <article class="pillar-card">
+                        <div class="pillar-icon" aria-hidden="true">🤝</div>
+                        <h3>Community Kindness &amp; Well-being</h3>
+                        <p>
+                            Building resilient, compassionate neighborhoods where mental health is supported and no neighbor feels isolated or forgotten.
+                        </p>
+                        <ul class="action-steps">
+                            <li>Check in on an elderly neighbor or friend today</li>
+                            <li>Volunteer an hour at a community garden or food bank</li>
+                            <li>Practice mindful listening and daily gratitude</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             INTERACTIVE DAILY EVERGREEN PLEDGE & ACTION TRACKER
+             ========================================================================= -->
+        <section id="tracker">
+            <div class="container tracker-section">
+                <div class="section-header">
+                    <span class="section-tag">Interactive Impact Tracker</span>
+                    <h2>Daily Evergreen Pledge &amp; Action Tracker</h2>
+                    <p>
+                        Check off the positive actions you commit to or completed today. Watch your Community Impact Score grow and unlock new Evergreen Guardian badges!
+                    </p>
+                </div>
+
+                <div class="tracker-layout">
+                    <!-- Checklist of Real-World Positive Actions -->
+                    <div class="pledge-list" id="pledge-container">
+                        <label class="pledge-item">
+                            <div class="pledge-left">
+                                <input type="checkbox" class="pledge-checkbox" data-points="25">
+                                <div class="pledge-text">
+                                    <strong>🌱 Plant or Nurture Greenery</strong>
+                                    <span>Water a tree, tend a balcony plant, or plant a native seed.</span>
+                                </div>
+                            </div>
+                            <span class="points-pill">+25 pts</span>
+                        </label>
+
+                        <label class="pledge-item">
+                            <div class="pledge-left">
+                                <input type="checkbox" class="pledge-checkbox" data-points="20">
+                                <div class="pledge-text">
+                                    <strong>💧 Refuse Single-Use Plastic</strong>
+                                    <span>Use a reusable bottle, mug, or cloth tote all day.</span>
+                                </div>
+                            </div>
+                            <span class="points-pill">+20 pts</span>
+                        </label>
+
+                        <label class="pledge-item">
+                            <div class="pledge-left">
+                                <input type="checkbox" class="pledge-checkbox" data-points="20">
+                                <div class="pledge-text">
+                                    <strong>⚡ Conserve Energy &amp; Water</strong>
+                                    <span>Take a shorter shower and turn off unused lights &amp; devices.</span>
+                                </div>
+                            </div>
+                            <span class="points-pill">+20 pts</span>
+                        </label>
+
+                        <label class="pledge-item">
+                            <div class="pledge-left">
+                                <input type="checkbox" class="pledge-checkbox" data-points="25">
+                                <div class="pledge-text">
+                                    <strong>💛 Practice Intentional Kindness</strong>
+                                    <span>Help a neighbor, share a meal, or uplift someone's day.</span>
+                                </div>
+                            </div>
+                            <span class="points-pill">+25 pts</span>
+                        </label>
+
+                        <label class="pledge-item">
+                            <div class="pledge-left">
+                                <input type="checkbox" class="pledge-checkbox" data-points="30">
+                                <div class="pledge-text">
+                                    <strong>📖 Share Knowledge &amp; Mentor</strong>
+                                    <span>Teach a useful skill or share an educational resource freely.</span>
+                                </div>
+                            </div>
+                            <span class="points-pill">+30 pts</span>
+                        </label>
+                    </div>
+
+                    <!-- Live Community Impact Scoreboard & Badge Card -->
+                    <aside class="impact-card" aria-live="polite">
+                        <span class="badge-display" id="badge-icon">🌱</span>
+                        <div class="badge-title" id="badge-level">Level 1: Seed Planter</div>
+                        <div class="score-number" id="impact-score">0</div>
+                        <div class="score-label">Community Impact Score (out of 120)</div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill" id="progress-bar"></div>
+                        </div>
+                        <p class="progress-caption" id="progress-message">
+                            Check an action on the left to start growing your impact!
+                        </p>
+
+                        <button type="button" class="btn-reset" id="reset-tracker-btn">
+                            Reset Daily Tracker
+                        </button>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================================
+             INTERACTIVE IDEA & SOLUTION WALL
+             ========================================================================= -->
+        <section id="solution-wall">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Collective Wisdom</span>
+                    <h2>Community Idea &amp; Solution Wall</h2>
+                    <p>
+                        Have an idea to reduce waste, improve local education, or bring neighbors together? Post your solution below to inspire others around the world.
+                    </p>
+                </div>
+
+                <div class="wall-layout">
+                    <!-- Submission Form -->
+                    <div class="idea-form-card">
+                        <h3>Propose a Solution</h3>
+                        <p>Share practical ideas that anyone can replicate in their neighborhood.</p>
+
+                        <form id="idea-form">
+                            <div class="form-group">
+                                <label for="author-name">Your Name or City</label>
+                                <input type="text" id="author-name" placeholder="e.g., Aarav from Bengaluru" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="idea-category">Focus Pillar</label>
+                                <select id="idea-category">
+                                    <option value="Clean Energy & Nature">☀️ Clean Energy &amp; Nature</option>
+                                    <option value="Education & Equality">📚 Education &amp; Equality</option>
+                                    <option value="Zero Waste & Circular">♻️ Zero Waste &amp; Circular</option>
+                                    <option value="Community Kindness">🤝 Community Kindness</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="idea-title">Solution Title</label>
+                                <input type="text" id="idea-title" placeholder="e.g., Neighborhood Tool & Book Library" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="idea-desc">How It Solves the Problem</label>
+                                <textarea id="idea-desc" rows="3" placeholder="Describe how this idea helps society or the planet..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-submit">Post to Solution Wall</button>
+                            <div class="feedback-banner" id="form-feedback" role="status"></div>
+                        </form>
+                    </div>
+
+                    <!-- Live Community Ideas Grid -->
+                    <div class="ideas-board" id="ideas-board">
+                        <!-- Pre-populated Inspiring Community Solutions -->
+                        <article class="idea-note">
+                            <span class="idea-category-tag">♻️ Zero Waste &amp; Circular</span>
+                            <h4>Weekend Repair &amp; Skill-Share Cafés</h4>
+                            <p>
+                                Host a monthly gathering at a community center where neighbors help each other mend clothes, fix small electronics, and reduce landfill waste.
+                            </p>
+                            <div class="idea-footer">
+                                <span>By Maya • Portland</span>
+                                <button type="button" class="support-btn" onclick="upvoteIdea(this)">🌿 Inspire (18)</button>
+                            </div>
+                        </article>
+
+                        <article class="idea-note">
+                            <span class="idea-category-tag">☀️ Clean Energy &amp; Nature</span>
+                            <h4>Schoolyard Micro-Forests</h4>
+                            <p>
+                                Transform unused concrete corners of local schools into dense native mini-forests that cool classrooms naturally and teach biology hands-on.
+                            </p>
+                            <div class="idea-footer">
+                                <span>By Rohan • Mysuru</span>
+                                <button type="button" class="support-btn" onclick="upvoteIdea(this)">🌿 Inspire (24)</button>
+                            </div>
+                        </article>
+
+                        <article class="idea-note">
+                            <span class="idea-category-tag">📚 Education &amp; Equality</span>
+                            <h4>Solar-Powered Evening Study Hubs</h4>
+                            <p>
+                                Equip community libraries with solar lanterns and donated tablets so students without reliable home electricity can study safely after sunset.
+                            </p>
+                            <div class="idea-footer">
+                                <span>By Amara • Nairobi</span>
+                                <button type="button" class="support-btn" onclick="upvoteIdea(this)">🌿 Inspire (31)</button>
+                            </div>
+                        </article>
+
+                        <article class="idea-note">
+                            <span class="idea-category-tag">🤝 Community Kindness</span>
+                            <h4>Community Fridge &amp; Harvest Table</h4>
+                            <p>
+                                Place a shaded pantry shelf on each street where families can share surplus garden vegetables and fresh groceries with anyone in need.
+                            </p>
+                            <div class="idea-footer">
+                                <span>By Lucas • Madrid</span>
+                                <button type="button" class="support-btn" onclick="upvoteIdea(this)">🌿 Inspire (15)</button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================================
+         FOOTER
+         ========================================================================= -->
+    <footer>
+        <div class="container">
+            <p><strong>🌿 Evergreen World Initiative</strong></p>
+            <p>
+                "The greatest threat to our planet is the belief that someone else will save it." — Together, small daily choices create an evergreen future.
+            </p>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         CLEAN, BEGINNER-FRIENDLY JAVASCRIPT FOR INTERACTIVITY
+         ========================================================================= -->
+    <script>
+        // -------------------------------------------------------------------------
+        // PART 1: Daily Evergreen Pledge & Action Tracker Logic
+        // -------------------------------------------------------------------------
+        const checkboxes = document.querySelectorAll('.pledge-checkbox');
+        const scoreDisplay = document.getElementById('impact-score');
+        const badgeIcon = document.getElementById('badge-icon');
+        const badgeLevel = document.getElementById('badge-level');
+        const progressBar = document.getElementById('progress-bar');
+        const progressMessage = document.getElementById('progress-message');
+        const resetButton = document.getElementById('reset-tracker-btn');
+        const maxPoints = 120;
+
+        // Function to calculate total points and update the badge & progress bar
+        function updateImpactTracker() {
+            let totalScore = 0;
+
+            checkboxes.forEach((box) => {
+                const parentCard = box.closest('.pledge-item');
+                if (box.checked) {
+                    totalScore += Number(box.dataset.points);
+                    parentCard.classList.add('completed');
+                } else {
+                    parentCard.classList.remove('completed');
+                }
+            });
+
+            // Update numeric score and progress bar width
+            scoreDisplay.textContent = totalScore;
+            const percentage = Math.min((totalScore / maxPoints) * 100, 100);
+            progressBar.style.width = percentage + '%';
+
+            // Determine badge level based on current score
+            if (totalScore === 0) {
+                badgeIcon.textContent = '🌱';
+                badgeLevel.textContent = 'Level 1: Seed Planter';
+                progressMessage.textContent = 'Check an action on the left to start growing your impact!';
+            } else if (totalScore <= 45) {
+                badgeIcon.textContent = '🌿';
+                badgeLevel.textContent = 'Level 2: Eco Sprout';
+                progressMessage.textContent = 'Great start! Every mindful habit strengthens our community.';
+            } else if (totalScore <= 90) {
+                badgeIcon.textContent = '🌳';
+                badgeLevel.textContent = 'Level 3: Forest Steward';
+                progressMessage.textContent = 'Wonderful momentum! Your daily choices are inspiring change.';
+            } else {
+                badgeIcon.textContent = '🌍';
+                badgeLevel.textContent = 'Level 4: Evergreen Guardian';
+                progressMessage.textContent = 'Extraordinary! You are leading by example for a thriving world.';
+            }
+        }
+
+        // Attach change event listener to every checkbox
+        checkboxes.forEach((box) => {
+            box.addEventListener('change', updateImpactTracker);
+        });
+
+        // Reset button clears all checkboxes
+        resetButton.addEventListener('click', () => {
+            checkboxes.forEach((box) => {
+                box.checked = false;
+            });
+            updateImpactTracker();
+        });
+
+        // -------------------------------------------------------------------------
+        // PART 2: Interactive Idea & Solution Wall Logic
+        // -------------------------------------------------------------------------
+        const ideaForm = document.getElementById('idea-form');
+        const ideasBoard = document.getElementById('ideas-board');
+        const feedbackBanner = document.getElementById('form-feedback');
+
+        ideaForm.addEventListener('submit', function (event) {
+            event.preventDefault(); // Prevent page reload on submit
+
+            // Read user input values safely
+            const author = document.getElementById('author-name').value.trim();
+            const category = document.getElementById('idea-category').value;
+            const title = document.getElementById('idea-title').value.trim();
+            const description = document.getElementById('idea-desc').value.trim();
+
+            if (!author || !title || !description) {
+                return;
+            }
+
+            // Create a new solution card element safely using textContent
+            const newCard = document.createElement('article');
+            newCard.className = 'idea-note';
+
+            const tagEl = document.createElement('span');
+            tagEl.className = 'idea-category-tag';
+            tagEl.textContent = category;
+
+            const titleEl = document.createElement('h4');
+            titleEl.textContent = title;
+
+            const descEl = document.createElement('p');
+            descEl.textContent = description;
+
+            const footerEl = document.createElement('div');
+            footerEl.className = 'idea-footer';
+
+            const authorEl = document.createElement('span');
+            authorEl.textContent = 'By ' + author;
+
+            const supportBtn = document.createElement('button');
+            supportBtn.type = 'button';
+            supportBtn.className = 'support-btn';
+            supportBtn.textContent = '🌿 Inspire (1)';
+            supportBtn.onclick = function () {
+                upvoteIdea(supportBtn);
+            };
+
+            // Assemble the card and insert it at the top of the board
+            footerEl.appendChild(authorEl);
+            footerEl.appendChild(supportBtn);
+            newCard.appendChild(tagEl);
+            newCard.appendChild(titleEl);
+            newCard.appendChild(descEl);
+            newCard.appendChild(footerEl);
+
+            ideasBoard.prepend(newCard);
+
+            // Reset the form and show an uplifting confirmation banner
+            ideaForm.reset();
+            feedbackBanner.textContent = '✨ Thank you! Your solution has been added to the community wall.';
+            feedbackBanner.style.display = 'block';
+
+            setTimeout(() => {
+                feedbackBanner.style.display = 'none';
+            }, 4000);
+        });
+
+        // Upvote helper so visitors can cheer on community ideas
+        function upvoteIdea(button) {
+            if (button.dataset.voted === 'true') {
+                return;
+            }
+            const match = button.textContent.match(/\d+/);
+            const currentCount = match ? parseInt(match[0], 10) : 0;
+            button.textContent = '🌿 Inspired (' + (currentCount + 1) + ')';
+            button.style.backgroundColor = '#d8f3dc';
+            button.style.borderColor = '#2d6a4f';
+            button.dataset.voted = 'true';
+        }
+    </script>
+</body>
+</html>
